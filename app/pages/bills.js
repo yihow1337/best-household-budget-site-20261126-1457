@@ -5,7 +5,7 @@ import { el } from '../core/dom.js';
 import { workbook } from '../core/store.js';
 import { addBill, deleteBill, payBill, unpayBill } from '../core/actions.js';
 import { money, percent, roundMoney } from '../core/format.js';
-import { dayIn, daysInMonth, firstWeekdayOfMonth, monthLabel, monthOf } from '../core/months.js';
+import { dayIn, daysInMonth, firstWeekdayOfMonth, monthLabel } from '../core/months.js';
 import { billsDueFrom, billsInMonth, monthTotals } from '../core/analytics.js';
 import { SPEND_CATEGORIES, categoryColor, categoryName } from '../data/categories.js';
 import { card, kpi, pageHead, pill } from '../ui/widgets.js';
@@ -42,7 +42,7 @@ export function render() {
     card(`${monthLabel(month)} calendar`, 'solid chip = paid · dashed chip = still to pay', [
       calendarGrid(month, rows, asOf),
     ]),
-    el('div', { class: 'settings-grid' }, [
+    el('div', { class: 'bills-layout' }, [
       card('Every standing bill', `${money(committed)} a month`, [billList(rows, month)]),
       card('Add a recurring bill', 'it will appear on its day every month', [billForm()]),
     ]),

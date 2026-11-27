@@ -3,8 +3,7 @@
 
 import { el } from '../core/dom.js';
 import { setViewMonth } from '../core/actions.js';
-import { monthLabel, shiftMonth } from '../core/months.js';
-import { monthOf } from '../core/months.js';
+import { monthLabel, monthOf, shiftMonth } from '../core/months.js';
 
 export function monthPicker(book, label = 'Month') {
   const month = book.view.month;

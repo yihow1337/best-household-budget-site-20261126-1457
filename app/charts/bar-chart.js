@@ -55,8 +55,8 @@ export function rowBars(rows, maxCents) {
     const y = index * 30 + 4;
     return svg('g', {}, [
       svg('text', { x: 0, y: y + 13, class: 'axis-text', text: row.label }),
-      svg('rect', { x: 150, y, width: Math.max(2, (row.cents / top) * 152).toFixed(1), height: 18, rx: 4, fill: row.color }),
-      svg('text', { x: 352, y: y + 13, class: 'axis-text strong', 'text-anchor': 'end', text: tightMoney(row.cents) }),
+      svg('rect', { x: 148, y, width: Math.max(2, (row.cents / top) * 172).toFixed(1), height: 18, rx: 4, fill: row.color }),
+      svg('text', { x: 372, y: y + 13, class: 'axis-text strong', 'text-anchor': 'end', text: tightMoney(row.cents) }),
       svg('text', { x: 420, y: y + 13, class: 'axis-note', 'text-anchor': 'end', text: row.right ?? '' }),
     ]);
   }));

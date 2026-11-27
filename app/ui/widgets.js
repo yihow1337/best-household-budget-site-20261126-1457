@@ -28,10 +28,11 @@ export function kpi(label, value, note, tone = '') {
   ]);
 }
 
-export function progressBar(fraction, color, marker = null) {
+/** A bar with the month's pace marked on it; one that has gone over its limit is hatched as well as red. */
+export function progressBar(fraction, color, marker = null, over = false) {
   const width = Math.min(1, Math.max(0, fraction)) * 100;
   return el('div', { class: 'bar', role: 'presentation' }, [
-    el('span', { class: 'bar-fill', style: `width:${width.toFixed(1)}%;background:${color}` }),
+    el('span', { class: `bar-fill ${over ? 'over' : ''}`.trim(), style: `width:${width.toFixed(1)}%;background:${color}` }),
     marker !== null && el('span', { class: 'bar-pace', style: `left:${(Math.min(1, marker) * 100).toFixed(1)}%` }),
   ]);
 }
@@ -42,23 +43,4 @@ export function pill(text, tone = '') {
 
 export function swatch(color, label) {
   return el('span', { class: 'swatch' }, [el('i', { style: `background:${color}` }), label]);
-}
-
-export function dataTable(headers, rows, extraClass = '') {
-  return el('table', { class: `grid ${extraClass}`.trim() }, [
-    el('thead', {}, [el('tr', {}, headers.map((head) => el('th', { class: head.align ? `al-${head.align}` : null, text: head.label ?? head })))]),
-    el('tbody', {}, rows),
-  ]);
-}
-
-export function cell(content, align = '') {
-  return el('td', { class: align ? `al-${align}` : null }, [content]);
-}
-
-export function note(text) {
-  return el('p', { class: 'note', text });
-}
-
-export function button(label, onClick, tone = '') {
-  return el('button', { type: 'button', class: `btn ${tone}`.trim(), onclick: onClick, text: label });
 }

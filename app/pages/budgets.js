@@ -75,7 +75,7 @@ function budgetRow(line, pace, lastMonth, month) {
         : null,
     ]),
     el('div', {}, [
-      progressBar(line.fraction, line.over ? '#c0392b' : line.color, line.limit > 0 ? pace : null),
+      progressBar(line.fraction, line.over ? '#c0392b' : line.color, line.limit > 0 ? pace : null, line.over),
       el('div', { class: 'budget-figures' }, [
         el('span', { text: line.limit > 0 ? `${money(line.used)} of ${money(line.limit)} · ${percent(line.used, line.limit)}` : `${money(line.used)} spent · no limit set` }),
         el('span', { text: lastMonth > 0 ? `last month ${money(lastMonth)}` : 'nothing last month' }),

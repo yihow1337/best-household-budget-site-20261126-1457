@@ -5,10 +5,10 @@ import { el, replaceChildren } from '../core/dom.js';
 import { workbook } from '../core/store.js';
 import { money, percent, roundMoney, tightMoney } from '../core/format.js';
 import { monthLabel, monthRange, monthOf, shortMonthLabel } from '../core/months.js';
-import { categorySeries, inMonth, monthTotals, monthlySeries, savingsRate, spendByCategory, topPayees } from '../core/analytics.js';
+import { categorySeries, inMonth, monthlySeries, savingsRate, spendByCategory, topPayees } from '../core/analytics.js';
 import { SPEND_CATEGORIES, categoryColor, categoryName } from '../data/categories.js';
 import { incomeSpendChart, rowBars } from '../charts/bar-chart.js';
-import { trendChart } from '../charts/line-chart.js';
+import { sparkline, trendChart } from '../charts/line-chart.js';
 import { card, kpi, pageHead } from '../ui/widgets.js';
 
 let trendCategory = 'groceries';
@@ -100,11 +100,13 @@ function categoryMatrix(book, months) {
       el('th', { text: 'Category' }),
       ...months.map((month) => el('th', { class: 'al-right', text: shortMonthLabel(month) })),
       el('th', { class: 'al-right', text: 'Average' }),
+      el('th', { text: 'Trend' }),
     ])]),
     el('tbody', {}, rows.map((row) => el('tr', {}, [
       el('td', {}, [el('span', { class: 'dot', style: `background:${row.category.color}` }), row.category.name]),
       ...row.values.map((value) => el('td', { class: 'al-right', text: value ? tightMoney(value) : '—' })),
       el('td', { class: 'al-right', text: tightMoney(Math.round(row.total / months.length)) }),
+      el('td', {}, [sparkline(row.values, row.category.color)]),
     ]))),
   ]);
 }

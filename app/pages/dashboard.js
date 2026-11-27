@@ -128,7 +128,7 @@ function budgetMiniList(lines, pace) {
       el('span', { class: 'mini-note', text: `${money(line.used)} of ${money(line.limit)} · ${percent(line.used, line.limit)}` }),
       el('span', { class: `mini-left ${line.over ? 'bad' : ''}`.trim(), text: line.over ? `${money(-line.left)} over` : `${money(line.left)} left` }),
     ]),
-    progressBar(line.fraction, line.over ? '#c0392b' : line.color, pace),
+    progressBar(line.fraction, line.over ? '#c0392b' : line.color, pace, line.over),
   ])));
 }
 
