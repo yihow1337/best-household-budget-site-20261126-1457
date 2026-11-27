@@ -39,7 +39,7 @@ export function render() {
     ]),
     el('div', { class: 'dash-top' }, [
       card('Money in and money out', el('span', {}, ['six months to ', monthLabel(month)]), [incomeSpendChart(series), chartKey()]),
-      card('Where it went', `${monthLabel(month)} spending`, [
+      card('Where it went', `${monthLabel(month)} spending`, slices.length === 0 ? [emptyMonthNote(month)] : [
         el('div', { class: 'donut-wrap' }, [spendDonut(slices, totals.spend, 'spent this month'), donutLegend(slices, totals.spend)]),
         fixedAgainstVariable(lines, totals.spend),
         comparedWithLastMonth(book, month),
@@ -63,6 +63,17 @@ function donutSlices(lines) {
   const rest = spending.slice(6).reduce((total, line) => total + line.used, 0);
   if (rest > 0) head.push({ label: 'Everything else', cents: rest, color: '#9aa7b4' });
   return head;
+}
+
+/** A month with nothing in it yet says so, and says what to do about it. */
+function emptyMonthNote(month) {
+  return el('div', {}, [
+    el('p', { class: 'note', text: `Nothing is recorded against ${monthLabel(month)} yet.` }),
+    el('p', { class: 'button-row' }, [
+      el('a', { class: 'btn primary', href: '#/add', text: 'Add a transaction' }),
+      el('a', { class: 'btn', href: '#/bills', text: 'Mark a bill paid' }),
+    ]),
+  ]);
 }
 
 /** The split that decides how much room a household really has: committed bills against what it chooses to spend. */
@@ -134,6 +145,9 @@ function budgetMiniList(lines, pace) {
 
 function recentTable(entries) {
   const rows = entries.slice(0, 6);
+  if (rows.length === 0) {
+    return el('p', { class: 'note', text: 'No entries against this month yet — whatever you add appears here first.' });
+  }
   return el('table', { class: 'grid tight' }, [
     el('tbody', {}, rows.map((entry) => el('tr', {}, [
       el('td', { class: 'dim', text: dayLabel(entry.day) }),
@@ -172,6 +186,11 @@ function adviceList(lines, totals, due, pace) {
   const worst = lines.find((line) => line.over);
   const soon = due[0];
   const items = [];
+  if (totals.count === 0) {
+    items.push('This month has no entries yet. Add one on the Add page, or mark this month’s bills paid on the Bills page and they will land in the ledger.');
+    if (soon) items.push(`${soon.bill.name} (${money(soon.bill.cents)}) is the next bill due, on the ${soon.bill.day}.`);
+    return el('ol', { class: 'advice' }, items.map((text) => el('li', { text })));
+  }
   if (worst) items.push(`${worst.name} is ${money(-worst.left)} over its ${money(worst.limit)} limit. Move the overspend from a line with room, or raise the limit on the Budgets page.`);
   const headroom = lines.filter((line) => line.limit > 0 && line.fraction < pace - 0.2 && line.used > 0);
   if (headroom.length) items.push(`${headroom[0].name} is under pace with ${money(headroom[0].left)} unspent — the easiest place to take the overspend from.`);
